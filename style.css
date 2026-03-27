@@ -1,0 +1,322 @@
+/* =================== VARIÁVEIS DE TEMA =================== */
+:root {
+    --bg-gradient-start: #000000;
+    --bg-gradient-end: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #ffffff;
+    --accent-color: #e50914;
+    --header-gradient-start: #e50914;
+    --header-gradient-end: #a00b10;
+    --overlay-start: rgba(0, 0, 0, 0);
+    --overlay-end: rgba(0, 0, 0, 0.8);
+    --hover-brightness: 1.2;
+    --hover-saturate: 1.3;
+}
+
+[data-theme="light"] {
+    --bg-gradient-start: #ffffff;
+    --bg-gradient-end: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --accent-color: #e50914;
+    --header-gradient-start: #e50914;
+    --header-gradient-end: #a40f12;
+    --overlay-start: rgba(255, 255, 255, 0);
+    --overlay-end: rgba(255, 255, 255, 0.4);
+    --hover-brightness: 1.2;
+    --hover-saturate: 1.3;
+}
+
+/* =================== RESET & BASE =================== */
+* {
+    margin: 0; /* Remove margem padrão de todos os elementos */
+    padding: 0; /* Remove espaçamento interno padrão */
+    box-sizing: border-box; /* Inclui padding e border no cálculo da largura/altura */
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%); /* Degradê plano de fundo */
+    color: var(--text-primary); /* Cor do texto padrão */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Família de fontes */
+    min-height: 100vh; /* Garante altura mínima de 100% da viewport */
+    font-weight: 500; /* Peso da fonte */
+    transition: background 0.4s ease, color 0.4s ease; /* Transição suave ao trocar tema */
+}
+
+/* =================== MAIN CONTENT =================== */
+main {
+    display: flex; /* Uso de flexbox para layout */
+    flex-direction: column; /* Itens em coluna */
+    align-items: center; /* Alinha itens horizontalmente ao centro */
+    justify-content: center; /* Alinha itens verticalmente ao centro */
+    gap: 40px; /* Espaçamento entre itens do main */
+    min-height: 100vh; /* Altura mínima ocupa a tela inteira */
+    padding: 40px 20px; /* Espaçamento interno vertical e horizontal */
+    text-align: center;
+}
+
+/* =================== HEADER =================== */
+header {
+    text-align: center; /* Centraliza texto */
+    margin-bottom: 60px; /* Espaçamento abaixo do cabeçalho */
+    animation: fadeDown 0.6s ease-out; /* Animação de entrada */
+    width: 100%;
+}
+
+.header-container {
+    display: flex; /* Flex layout para alinhar título e botão */
+    align-items: center; /* Alinha itens verticalmente ao centro */
+    justify-content: center; /* Alinha itens horizontalmente ao centro */
+    gap: 30px; /* Espaçamento entre título e botão */
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 2.4rem; /* Tamanho da fonte do título */
+    font-weight: 700; /* Peso da fonte (negrito) */
+    letter-spacing: -0.05em; /* Espaço entre caracteres */
+    color: #ffffff;
+    margin-bottom: 18px; /* Espaço abaixo do título */
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="light"] header h1 {
+    color: #000000;
+    text-shadow: none;
+}
+
+/* =================== THEME TOGGLE BUTTON =================== */
+.theme-toggle {
+    background: none; /* Remove fundo padrão */
+    border: 2px solid var(--text-primary); /* Borda com cor do tema */
+    border-radius: 50%; /* Botão circular */
+    width: 50px; /* Largura fixa */
+    height: 50px; /* Altura fixa */
+    cursor: pointer; /* Cursor de link */
+    font-size: 1.5rem; /* Tamanho do ícone */
+    display: flex; /* Flex para centralizar ícone */
+    align-items: center; /* Alinha verticalmente */
+    justify-content: center; /* Alinha horizontalmente */
+    transition: transform 0.3s ease; /* Transição suave apenas transform */
+    padding: 0; /* Remove padding padrão */
+    will-change: transform;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(20deg); /* Aumenta e rotaciona ligeiramente */
+}
+
+.theme-toggle:hover .theme-icon {
+    color: var(--bg-gradient-start); /* Cor do ícone no hover */
+}
+
+.theme-icon {
+    transition: all 0.3s ease; /* Transição do ícone */
+    display: inline-block;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem; /* Ajusta tamanho do título em telas menores */
+    }
+}
+
+/* =================== PROFILES SECTION =================== */
+.profiles {
+    width: 100%; /* Largura total do container */
+    max-width: 800px; /* Largura máxima para manter 4 cards em linha */
+    animation: fadeUp 0.8s ease-out; /* Animação de entrada */
+}
+
+.profiles ul {
+    display: grid; /* Layout em grid para perfis */
+    grid-template-columns: repeat(4, minmax(120px, 1fr)); /* 4 colunas no desktop */
+    gap: 24px; /* Espaçamento entre itens do grid */
+    list-style: none; /* Remove marcadores da lista */
+    padding: 0;
+    margin: 0;
+    justify-items: center;
+}
+
+@media (max-width: 901px) {
+    .profiles ul {
+        grid-template-columns: repeat(3, minmax(150px, 1fr)); /* 3 colunas em laptops menores */
+    } 
+    /* aumente o tamanho da margem superior para 60px 
+    para criar mais espaço entre o header e os cards em telas menores */
+     .profiles {
+        margin-top: 50px; /* Aumenta a margem superior para criar mais espaço */
+    }
+}
+
+@media (max-width: 768px) {
+    .profiles ul {
+        grid-template-columns: repeat(2, minmax(150px, 1fr)); /* 2 colunas em tablets */
+        gap: 30px; /* remove altura minima */
+    }
+}
+
+@media (max-width: 480px) {
+    .profiles ul {
+        grid-template-columns: 1fr; /* 1 por linha em celulares muito pequenos */
+        gap: 20px; /* Menos espaçamento em telas muito pequenas */
+    }
+}
+
+/* =================== PROFILE CARD =================== */
+.profiles ul li {
+    cursor: pointer; /* Cursor de link ao passar o mouse */
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transição suave ao mudar estados */
+    text-align: center; /* Centraliza conteúdo do card */
+    display: flex; /* Flex layout para organizar verticalmente */
+    flex-direction: column; /* Empilha figure e figcaption */
+    align-items: center; /* Centraliza horizontalmente */
+    gap: 10px; /* Espaço entre círculo e nome */
+    will-change: transform;
+}
+
+.profiles ul li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    padding: 8px;
+    border-radius: 16px;
+    transition: background 0.3s ease;
+}
+
+.profiles ul li:hover a {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.profiles ul li:hover {
+    transform: scale(1.05) translateY(-8px); /* Leve aumento e subida ao hover */
+}
+
+.profiles ul li:hover figure {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); /* Sombra mais intensa no hover */
+}
+
+/* =================== FIGURE & IMAGE =================== */
+figure {
+    position: relative; /* Posicionamento para pseudo-elementos */
+    margin: 0; /* Remove margem padrão em figure */
+    overflow: hidden; /* Corta conteúdo que extrapola */
+    border-radius: 50%; /* Formato circular */
+    width: 100%; /* Larguara igual para manter proporção circular */
+    aspect-ratio: 1 / 1; /* Força proporção quadrada para círculo perfeito */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Sombra suave no círculo */
+    transition: box-shadow 0.3s ease; /* Transição da sombra */
+}
+
+figure img {
+    width: 100%; /* Imagem ocupa largura do contêiner */
+    height: auto; /* Altura proporcional para responsividade */
+    aspect-ratio: 1 / 1; /* Força proporção quadrada consistente */
+    object-fit: cover; /* Recorte proporcional para preencher área */
+    display: block; /* Remove espaço em linha de imagem */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: brightness(1); /* Define brilho inicial */
+    will-change: transform, filter;
+}
+
+@media (max-width: 768px) {
+    figure img {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+@media (max-width: 600px) {
+    figure img {
+        aspect-ratio: 1 / 1; /* Mantém circular em celulares */
+    }
+}
+
+.profiles ul li:hover figure img {
+    filter: brightness(var(--hover-brightness)) saturate(var(--hover-saturate)); /* Aumenta brilho e saturação no hover */
+    transform: scale(1.05); /* Leve zoom ao hover */
+}
+
+figure::before {
+    content: ''; /* Cria pseudo-camda invisível */
+    position: absolute; /* Posiciona acima da imagem */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0; /* Preenche todo o figure */
+    background: linear-gradient(180deg, var(--overlay-start) 0%, var(--overlay-end) 100%); /* Degradê de sobreposição */
+    opacity: 0; /* Invisível por padrão */
+    transition: opacity 0.3s ease; /* Transição suave de opacidade */
+    pointer-events: none; /* Eventos passam pelo pseudo-elemento */
+    border-radius: 50%; /* Formato circular */
+    will-change: opacity;
+}
+
+.profiles ul li:hover figure::before {
+    opacity: 1; /* Mostra overlay no hover */
+}
+
+/* =================== FIGCAPTION =================== */
+figcaption {
+    font-size: 0.9rem; /* Tamanho reduzido para legenda */
+    font-weight: 600; /* Peso da fonte */
+    color: #ffffff; /* Cor branca para melhor visibilidade */
+    transition: color 0.3s ease, font-size 0.3s ease; /* Transição suave em mudanças */
+    letter-spacing: 0.5px; /* Espaçamento entre letras */
+    white-space: nowrap; /* Evita quebra de linha */
+    text-align: center; /* Centraliza o texto */
+}
+
+[data-theme="light"] figcaption {
+    color: #000000;
+}
+
+.profiles ul li:hover figcaption {
+    color: #ffffff; /* Mantém branco no hover */
+    font-size: 1rem; /* Ligeiramente maior no hover */
+}
+
+/* =================== ANIMATIONS =================== */
+@keyframes fadeDown {
+    from {
+        opacity: 0; /* Inicia transparente */
+        transform: translateY(-30px); /* Inicia deslocado para cima */
+    }
+    to {
+        opacity: 1; /* Fica opaco */
+        transform: translateY(0); /* Volta à posição */
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0; /* Inicia transparente */
+        transform: translateY(30px); /* Inicia deslocado para baixo */
+    }
+    to {
+        opacity: 1; /* Fica opaco */
+        transform: translateY(0); /* Volta à posição */
+    }
+}
+
+/* =================== SCROLLBAR =================== */
+::-webkit-scrollbar {
+    width: 10px; /* Largura da barra de rolagem */
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-gradient-end); /* Cor do trilho da barra */
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 5px; /* Arredonda o polegar da barra */
+    background: var(--text-primary); /* Cor do polegar */
+    opacity: 0.5; /* Levemente transparente */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color); /* Cor do polegar ao passar o mouse */
+}
